@@ -1,0 +1,7 @@
+ios/build/
+ios/BlueTurnBridge.xcodeproj/
+ios/Payload/
+ios/*.ipa
+*.xcuserstate
+*.user
+.DS_Store
