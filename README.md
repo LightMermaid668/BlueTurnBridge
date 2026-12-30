@@ -19,6 +19,9 @@ Windows では HID ドライバーが拒否されて使えない **iRig BlueTurn
 - ペダルと iPhone の Bluetooth ペアリングは、iPhone の「設定 > Bluetooth」から通常どおり行います。
 - iPhone アプリはフォアグラウンドで動かす必要があります（画面の自動ロックは抑止します）。
 
+> **公開リポジトリ**: https://github.com/LightMermaid668/BlueTurnBridge
+> **ビルド済み IPA**: [Releases](https://github.com/LightMermaid668/BlueTurnBridge/releases) から `BlueTurnBridge-unsigned.ipa` をダウンロードできます（このフォルダの `dist\BlueTurnBridge-unsigned.ipa` にもあります）。
+
 ---
 
 ## フォルダ構成
@@ -26,6 +29,7 @@ Windows では HID ドライバーが拒否されて使えない **iRig BlueTurn
 ```
 BlueTurnBridge/
 ├─ README.md
+├─ dist/BlueTurnBridge-unsigned.ipa  ビルド済み無署名 IPA（GitHub Releases にも添付）
 ├─ windows/
 │  ├─ BlueTurnBridge.cs          Windows 側ソース (C#)
 │  ├─ build.ps1                  ビルド用スクリプト
@@ -94,6 +98,12 @@ iRig BlueTurn は起動時に押しているペダルで送信キーが変わる
 この PC は Windows のため、iPhone アプリのコンパイルには macOS 用の Xcode が必要です。**GitHub Actions（無料の macOS 実行環境）で無署名 IPA を自動ビルドするワークフロー**を同梱しているので、Mac がなくても IPA を作れます。
 
 ### 方法 A: GitHub Actions で作る（Mac 不要・おすすめ）
+
+このプロジェクトはすでに公開リポジトリ（https://github.com/LightMermaid668/BlueTurnBridge ）にアップロード済みで、ビルドも成功しています。
+**IPA だけ欲しい場合は [Releases](https://github.com/LightMermaid668/BlueTurnBridge/releases) から `BlueTurnBridge-unsigned.ipa` をダウンロード**してください。
+ソースを変更した場合は、Actions タブの「Build unsigned IPA」を「Run workflow」で再実行すると新しい IPA が Artifacts にできます。
+
+以下は、自分のリポジトリで一からビルドしたい場合の手順です。
 
 1. GitHub にログインし、新しいリポジトリを作成します（Private で OK、README などは追加しない）。
 2. `BlueTurnBridge` フォルダを開き、中の項目（`.github`・`ios`・`windows`・`README.md`・`.gitignore`）を **すべて選択** して、リポジトリ直下へアップロードします。
